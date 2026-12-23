@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Do‘kon — Savdo boshqaruvi</title>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="app.js?v=8" defer></script>
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen" aria-label="Tizimga kirish">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">S</span>
+        <div><strong>Savdo</strong><small>Do‘kon boshqaruvi</small></div>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="login-tab" type="button" role="tab">Kirish</button>
+        <button class="auth-tab" id="register-tab" type="button" role="tab">Ro‘yxatdan o‘tish</button>
+      </div>
+      <form class="auth-form" id="login-form">
+        <h1>Xush kelibsiz</h1>
+        <p>Do‘koningizni boshqarish uchun hisobingizga kiring.</p>
+        <label class="form-field">Telefon raqam
+          <input class="form-input" id="login-phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel" required>
+        </label>
+        <label class="form-field">Parol
+          <input class="form-input" id="login-password" type="password" value="Mirobid2007" autocomplete="current-password" required>
+        </label>
+        <button class="button button-primary auth-submit" type="submit">Tizimga kirish</button>
+        <small class="auth-demo">Bu qurilmadagi demo kirish ma’lumotlari.</small>
+      </form>
+      <form class="auth-form" id="register-form" hidden>
+        <h1>Yangi do‘kon</h1>
+        <p>Do‘koningiz va egasi haqida ma’lumot kiriting.</p>
+        <div class="auth-fields">
+          <label class="form-field">Do‘kon nomi
+            <input class="form-input" id="register-store" maxlength="40" placeholder="Masalan, Baraka Market" required>
+          </label>
+          <label class="form-field auth-store-type">Do‘kon yo‘nalishi
+            <select class="form-input" id="register-store-type" required>
+              <option value="perfume">Parfyumeriya</option>
+              <option value="electronics">Maishiy texnika</option>
+              <option value="clothing">Kiyim-kechak</option>
+              <option value="grocery">Oziq-ovqat</option>
+              <option value="home">Uy-ro‘zg‘or</option>
+              <option value="other" selected>Boshqa do‘kon</option>
+            </select>
+          </label>
+          <label class="form-field">Ism
+            <input class="form-input" id="register-first-name" maxlength="40" placeholder="Ismingiz" autocomplete="given-name" required>
+          </label>
+          <label class="form-field">Familiya
+            <input class="form-input" id="register-last-name" maxlength="40" placeholder="Familiyangiz" autocomplete="family-name" required>
+          </label>
+          <label class="form-field">Telefon raqam
+            <input class="form-input" id="register-phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel" required>
+          </label>
+          <label class="form-field">Parol
+            <input class="form-input" id="register-password" type="password" value="Mirobid2007" minlength="6" autocomplete="new-password" required>
+          </label>
+        </div>
+        <button class="button button-primary auth-submit" type="submit">Do‘konni yaratish</button>
+      </form>
+      <p class="auth-error" id="auth-error" role="alert"></p>
+    </div>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard" aria-label="Bosh sahifa">
+        <span class="brand-mark" id="brand-mark">s</span>
+        <span class="brand-copy"><strong id="brand-name">Savdo</strong><small>do‘kon boshqaruvi</small></span>
+      </a>
+      <div class="store-switcher">
+        <span class="store-avatar" id="store-avatar">S</span>
+        <span class="store-copy"><strong id="store-name-side">Mening do‘konim</strong><small id="store-type-side">Chakana savdo</small></span>
+        <span class="switch-caret">⌄</span>
+      </div>
+      <p class="nav-caption">ISH JOYI</p>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span> Boshqaruv paneli</button>
+        <button class="nav-link" data-view="storefront"><span class="nav-icon">▦</span> Mahsulotlar</button>
+        <button class="nav-link" data-view="pos"><span class="nav-icon">▣</span> Kassa</button>
+        <button class="nav-link" data-view="credit"><span class="nav-icon">◷</span> Nasiya</button>
+      </nav>
+      <p class="nav-caption management-caption">BOSHQARUV</p>
+      <nav class="main-nav" aria-label="Boshqaruv menyusi">
+        <button class="nav-link" data-view="currency"><span class="nav-icon">$</span> Dollar boshqaruvi</button>
+        <button class="nav-link" data-view="setup"><span class="nav-icon">⚙</span> Do‘kon sozlamalari</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Yordam kerakmi?</strong><p>Savdo ishlaringizni birga osonlashtiramiz.</p><a href="tel:+998712000000">Biz bilan bog‘laning <span>↗</span></a></div>
+        <button class="profile-button" id="profile-button"><span class="profile-avatar" id="profile-avatar">M</span><span class="profile-copy"><strong id="profile-name">Do‘kon egasi</strong><small>Administrator · chiqish</small></span><span class="more-icon">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Menyuni ochish">☰</button>
+        <div class="breadcrumbs"><span id="crumb-store">Mening do‘konim</span><span class="crumb-separator">/</span><strong id="crumb-page">Boshqaruv paneli</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="today-label"></span>
+          <button class="icon-button notification-button" aria-label="Bildirishnomalar">♧<i></i></button>
+          <span class="top-avatar">M</span>
+        </div>
+      </header>
+      <div class="page-content" id="page-content"></div>
+      <footer class="footer"><span>© 2025 Savdo. O‘zbekiston do‘konlari uchun.</span><span>Oddiy. Qulay. Sizga mos.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
